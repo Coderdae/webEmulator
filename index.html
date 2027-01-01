@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retro Machines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Old operating systems that run in your browser.">
+<meta name="theme-color" content="#1b1d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Retro Machines">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1>Retro Machines</h1>
+    <p>Tap a computer to switch it on.</p>
+  </header>
+  <div id="shelves"></div>
+  <section class="shelf">
+    <h2>Your own disk</h2>
+    <p class="note">Have a floppy, CD or hard-disk image (<b>.img</b>, <b>.ima</b>, <b>.iso</b>)? Open it here. It stays on your device.</p>
+    <label class="button">Choose a disk image<input id="own-disk" type="file" hidden></label>
+  </section>
+  <footer>
+    <p>Runs on <a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86</a>
+      and <a href="https://infinitemac.org" target="_blank" rel="noopener">Infinite Mac</a>.
+      Each system belongs to its own makers.</p>
+  </footer>
+</main>
+
+<div id="player" hidden>
+  <nav id="bar">
+    <button id="back">‹ All computers</button>
+    <strong id="title"></strong>
+    <span class="grow"></span>
+    <button id="kbd">Keyboard</button>
+    <button id="keys-toggle" aria-pressed="false">Special keys</button>
+    <button id="install">Install for touch</button>
+    <button id="save">Save</button>
+    <button id="more" aria-haspopup="true" aria-expanded="false">More</button>
+  </nav>
+  <div id="menu" hidden>
+    <button id="help">How to use</button>
+    <button id="full">Full screen</button>
+    <button id="paste">Type some text…</button>
+    <button id="restart">Restart</button>
+    <button id="forget">Delete save and start fresh</button>
+    <button id="uninstall">Uninstall</button>
+    <a id="site" target="_blank" rel="noopener">Open original site</a>
+  </div>
+  <div id="stage"></div>
+  <div id="status" role="status"></div>
+  <div id="strip" hidden></div>
+  <textarea id="typing" class="phone_keyboard" autocapitalize="off" autocomplete="off" autocorrect="off"
+    spellcheck="false" aria-label="Keyboard input for the old computer"></textarea>
+</div>
+
+<dialog id="dialog">
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-body"></div>
+  <form method="dialog"><button class="button" id="dialog-close">OK</button></form>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
